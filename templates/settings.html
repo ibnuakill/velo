@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>velo settings</title>
+    <link rel="stylesheet" href="/static/style.css">
+    
+    <!-- Fonts: JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons: Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="settings-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="back-link">
+                    <i data-lucide="chevrons-left"></i>
+                </a>
+                <div class="version-info">
+                    <span class="v-tag">v2.0</span>
+                    <h1>settings</h1>
+                </div>
+            </div>
+
+            <nav class="settings-nav">
+                <button class="nav-item" data-tab="appearance">
+                    <i data-lucide="sun"></i> appearance
+                </button>
+                <button class="nav-item active" data-tab="video">
+                    <i data-lucide="clapperboard"></i> video
+                </button>
+                <button class="nav-item" data-tab="audio">
+                    <i data-lucide="music"></i> audio
+                </button>
+                <button class="nav-item" data-tab="other">
+                    <i data-lucide="settings-2"></i> other
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-item donate-link" data-tab="donate">
+                    <i data-lucide="heart"></i> donate
+                </button>
+                <button class="nav-item">
+                    <i data-lucide="info"></i> about
+                </button>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="settings-content">
+            
+            <!-- Appearance Settings Section -->
+            <section id="appearance-section" class="settings-section hidden">
+                <div class="section-header">
+                    <h2>theme</h2>
+                </div>
+                
+                <div class="option-group">
+                    <div class="pill-group">
+                        <button class="pill-option theme-btn" data-theme="dark">dark</button>
+                        <button class="pill-option theme-btn" data-theme="light">light</button>
+                        <button class="pill-option theme-btn active" data-theme="auto">auto</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Video Settings Section -->
+            <section id="video-section" class="settings-section active">
+                <div class="section-header">
+                    <h2>video quality</h2>
+                    <i data-lucide="link" class="link-icon"></i>
+                </div>
+                
+                <div class="option-group">
+                    <div class="pill-group">
+                        <button class="pill-option">8k+</button>
+                        <button class="pill-option">4k</button>
+                        <button class="pill-option">1440p</button>
+                        <button class="pill-option active">1080p</button>
+                        <button class="pill-option">720p</button>
+                        <button class="pill-option">480p</button>
+                        <button class="pill-option">360p</button>
+                    </div>
+                    <p class="description">if preferred video quality isn't available, next best is picked instead.</p>
+                </div>
+
+                <div class="section-header">
+                    <h2>preferred youtube video codec</h2>
+                    <i data-lucide="link" class="link-icon"></i>
+                </div>
+
+                <div class="option-group">
+                    <div class="pill-group">
+                        <button class="pill-option active">h264 + aac</button>
+                        <button class="pill-option">av1 + opus</button>
+                        <button class="pill-option">vp9 + opus</button>
+                    </div>
+                    <p class="description">h264: best compatibility. max quality 1080p.<br>av1: best quality and efficiency. supports 8k & HDR.</p>
+                </div>
+
+                <div class="section-header">
+                    <h2>youtube file container</h2>
+                </div>
+
+                <div class="option-group">
+                    <div class="pill-group">
+                        <button class="pill-option active">auto</button>
+                        <button class="pill-option">mp4</button>
+                        <button class="pill-option">webm</button>
+                        <button class="pill-option">mkv</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Audio Settings Section (Hidden by default) -->
+            <section id="audio-section" class="settings-section hidden">
+                <div class="section-header">
+                    <h2>audio format</h2>
+                </div>
+                
+                <div class="option-group">
+                    <div class="pill-group">
+                        <button class="pill-option active">mp3</button>
+                        <button class="pill-option">ogg</button>
+                        <button class="pill-option">wav</button>
+                        <button class="pill-option">opus</button>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>audio bitrate</h2>
+                </div>
+
+                <div class="option-group">
+                    <div class="pill-group">
+                        <button class="pill-option">320kbps</button>
+                        <button class="pill-option">256kbps</button>
+                        <button class="pill-option active">128kbps</button>
+                        <button class="pill-option">96kbps</button>
+                        <button class="pill-option">64kbps</button>
+                    </div>
+                    <p class="description">higher is better quality but larger file size.</p>
+                </div>
+            </section>
+
+            <!-- Donate Settings Section -->
+            <section id="donate-section" class="settings-section hidden">
+                <div class="section-header">
+                    <h2>support velo</h2>
+                    <i data-lucide="heart" class="link-icon" style="color: #ff4757;"></i>
+                </div>
+                
+                <div class="option-group">
+                    <p class="description" style="font-size: 1rem; margin-bottom: 2rem;">
+                        velo is a free, ad-free project. support the development to keep it alive.
+                    </p>
+                    <a href="https://sociabuzz.com/ibnuxv/donate" target="_blank" class="download-link" style="background: #ff4757; color: white;">
+                        <i data-lucide="coffee"></i> donate via sociabuzz
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/settings.js"></script>
+</body>
+</html>
